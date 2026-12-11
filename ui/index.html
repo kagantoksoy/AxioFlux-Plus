@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AxioFlux+ — Dynamic Industry &amp; Department Intelligence</title>
+  <link rel="icon" type="image/x-icon" href="/static/AxioFlux.ico" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+  <!-- Angled, layered AxioFlux+ hull & tulip/floral motif backdrop -->
+  <div class="floral-backdrop" aria-hidden="true"></div>
+  <div class="ambient-wash" aria-hidden="true"></div>
+
+  <!-- Transition Overlay -->
+  <div id="transition-overlay" class="transition-overlay" aria-hidden="true">
+    <div class="transition-card">
+      <div class="transition-bloom">
+        <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <path d="M8 38 C20 46, 44 46, 56 38 L50 50 L14 50 Z" fill="#0f766e" />
+          <path d="M32 38 L32 14" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
+          <path d="M32 28 C21 25, 19 13, 27 8 C30 14, 31 20, 32 28 Z" fill="#b8292f" />
+          <path d="M32 28 C43 25, 45 13, 37 8 C34 14, 33 20, 32 28 Z" fill="#b8292f" />
+          <path d="M32 28 C28 18, 30 9, 32 5 C34 9, 36 18, 32 28 Z" fill="#0f766e" />
+        </svg>
+      </div>
+      <div id="transition-label" class="transition-label">Ansicht wird geladen...</div>
+    </div>
+  </div>
+
+  <!-- 1. WELCOME WINDOW -->
+  <section id="screen-welcome" class="stage-screen is-active">
+    <div class="window-shell welcome-shell">
+      <div class="window-bar">
+        <div class="window-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-teal"></span>
+          <span class="dot dot-amber"></span>
+        </div>
+        <span id="chrome-welcome-title" class="window-title">AxioFlux+ — Startfenster &amp; Positionsübersicht</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="welcome-content">
+        <div class="AxioFlux+-hero-brand">
+          <div class="AxioFlux+-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 72 72" width="46" height="46">
+              <defs>
+                <linearGradient id="axiofluxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b8292f" />
+                  <stop offset="100%" stop-color="#0f766e" />
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="64" height="64" rx="18" fill="#fffcf6" stroke="url(#axiofluxGrad)" stroke-width="2.5" />
+              <path d="M14 44 C25 53, 47 53, 58 44 L51 56 L21 56 Z" fill="#0f766e" />
+              <path d="M36 44 L36 16" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M36 33 C23 30, 21 16, 30 11 C33 17, 35 24, 36 33 Z" fill="#b8292f" />
+              <path d="M36 33 C49 30, 51 16, 42 11 C39 17, 37 24, 36 33 Z" fill="#931d22" />
+              <path d="M36 33 C32 21, 34 11, 36 7 C38 11, 40 21, 36 33 Z" fill="#0f766e" />
+            </svg>
+          </div>
+          <div class="AxioFlux+-brand-text">
+            <span class="AxioFlux+-wordmark">AxioFlux+<strong>BI</strong></span>
+            <span id="emblem-badge" class="emblem-pill">AxioFlux+ • Struktur- &amp; Entscheidungs-BI</span>
+          </div>
+        </div>
+
+        <h1 id="welcome-heading">Branchen- &amp; abteilungsscharfe Business Intelligence für Kosten, Margen, Kredite &amp; Kunden</h1>
+        <p id="welcome-copy">
+          Statt starrer Einheitsmasken passt AxioFlux+ Kennzahlen, Kostenpositionen, Forderungen/Verbindlichkeiten, Kreditzinsen, Absatzkurven und Kundensegmente an Ihren konkreten Geschäftszweig und Ihre Abteilung an.
+        </p>
+
+        <div id="welcome-highlights" class="welcome-highlights">
+          <div class="highlight-box">
+            <strong>Suchgestützter Branchenkatalog</strong>
+            <span>Hunderte Branchen &amp; Spezialisierungen nach Stichwort, Code oder Fachgebiet durchsuchen.</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Abteilungen je Branche</strong>
+            <span>Passende Abteilungen wie Einkauf/Wareneinsatz, Pricing/Kunden oder Kredit/Controlling.</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Unterschiedliche Analyseansichten</strong>
+            <span>Jede Rolle und Branche öffnet eigene Kennzahlen, Tabellen, Kurven und Stresstests.</span>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <button type="button" id="btn-go-setup" class="btn-primary">Branche &amp; Abteilung wählen →</button>
+          <button type="button" id="btn-shortcut-hub" class="btn-secondary">Direkt ins Arbeitsmenü</button>
+          <a id="btn-shortcut-csv" href="/api/template-csv" class="btn-secondary">CSV-Vorlage laden</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SEARCHABLE INDUSTRY & DEPENDENT DEPARTMENT STEP -->
+  <section id="screen-setup" class="stage-screen">
+    <div class="window-shell setup-shell">
+      <div class="window-bar">
+        <button type="button" id="btn-back-welcome" class="btn-link">← Start</button>
+        <span id="chrome-setup-title" class="window-title">Branchensuchmaschine &amp; Abteilungszuordnung</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="setup-columns">
+        <!-- Left: Search-first Industry Selector -->
+        <div class="setup-column">
+          <h2 id="setup-search-heading">1. Branche oder Geschäftszweig suchen &amp; auswählen</h2>
+          <div class="search-box-wrap">
+            <label id="industry-search-label" for="industry-search-input">
+              Suchbegriff (z. B. Bäckerei, SaaS, Bau, Maschinenbau, Spedition, Praxis, Solar)
+            </label>
+            <input
+              type="search"
+              id="industry-search-input"
+              class="search-input"
+              autocomplete="off"
+              placeholder="Tippen zum Filtern... (leer lassen für Übersicht)"
+            />
+            <div id="industry-search-count" class="search-meta"></div>
+          </div>
+
+          <div id="industry-results-list" class="search-results-list" role="listbox" aria-label="Industries"></div>
+        </div>
+
+        <!-- Right: Industry-Dependent Departments + Company Name -->
+        <div class="setup-column">
+          <h2 id="setup-dept-heading">2. Abteilung für gewählte Branche festlegen</h2>
+          <div id="selected-industry-banner" class="selected-industry-chip"></div>
+
+          <div id="department-choices" class="choice-stack"></div>
+
+          <div class="company-field">
+            <label id="company-name-label" for="company-name-input">Unternehmensname (optional)</label>
+            <input type="text" id="company-name-input" placeholder="Wird bei Branchenwechsel automatisch vorgeschlagen" />
+          </div>
+
+          <div class="setup-actions">
+            <button type="button" id="btn-enter-hub" class="btn-primary">Arbeitsmenü öffnen →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CONTROL MENU / HUB -->
+  <section id="screen-hub" class="stage-screen">
+    <div class="page-frame">
+      <header class="top-header">
+        <div class="brand-group">
+          <div class="AxioFlux+-mini-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="32" height="32">
+              <rect x="2" y="2" width="40" height="40" rx="11" fill="#fffcf6" stroke="#0f766e" stroke-width="2" />
+              <path d="M9 28 C16 34, 28 34, 35 28 L31 35 L13 35 Z" fill="#0f766e" />
+              <path d="M22 28 L22 10" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M22 21 C14 19, 13 11, 18 8 C20 12, 21 16, 22 21 Z" fill="#b8292f" />
+              <path d="M22 21 C30 19, 31 11, 26 8 C24 12, 23 16, 22 21 Z" fill="#b8292f" />
+            </svg>
+          </div>
+          <div>
+            <strong id="hub-company-title">AxioFlux+</strong>
+            <div id="hub-context-subtitle" class="sub-caption">Branche • Abteilung</div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button type="button" id="btn-change-context" class="btn-secondary">Branche / Abteilung ändern</button>
+          <a id="btn-csv-template" href="/api/template-csv" class="btn-secondary">CSV-Vorlage</a>
+          <label class="btn-secondary upload-btn">
+            <span id="btn-csv-upload-label">CSV laden</span>
+            <input type="file" id="csv-file-input" accept=".csv,text/csv" hidden />
+          </label>
+        </div>
+      </header>
+
+      <div class="context-banner">
+        <div>
+          <h2 id="hub-dept-heading">Arbeitsmenü</h2>
+          <p id="hub-dept-desc">Wählen Sie ein Analysemodul für Ihre Branche und Abteilung.</p>
+        </div>
+      </div>
+
+      <div id="hub-kpi-row" class="kpi-grid"></div>
+      <div id="hub-modules-grid" class="module-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. MODULE WORKSPACE -->
+  <section id="screen-workspace" class="stage-screen">
+    <div class="page-frame">
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" id="btn-back-hub" class="btn-secondary">← Arbeitsmenü</button>
+          <div>
+            <strong id="ws-module-title">Modul</strong>
+            <div id="ws-context-tag" class="sub-caption">Unternehmen • Branche • Abteilung</div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button type="button" id="btn-ws-switch-dept" class="btn-secondary">Branche / Rolle</button>
+        </div>
+      </header>
+
+      <div id="ws-content" class="workspace-body"></div>
+    </div>
+  </section>
+
+  <div id="toast-bar" class="toast-stack" role="status" aria-live="polite"></div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/charts.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
